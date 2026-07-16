@@ -1,0 +1,61 @@
+# pubspec.yaml
+# pubspec.yaml
+name: fake_store_ecommerce
+description: E-commerce app with GetX and FakeStoreAPI
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.6.6
+  get_storage: ^2.1.1
+  flutter_secure_storage: ^9.2.2
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+# ---------------- APP ICON CONFIG (Adaptive Icons) ----------------
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/app_icon.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+
+# ---------------- NATIVE SPLASH CONFIG ----------------
+# General (Android < 12 and iOS): full logo image, no forced circular crop.
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/images/app_icon.png
+
+  # Android 12+ ALWAYS clips the splash icon inside a circle — this is
+  # an OS-level behavior and cannot be disabled. The fix is to point
+  # android_12.image at a version of the logo with generous internal
+  # padding, so the visible logo sits safely inside that circle instead
+  # of being cut off at the edges.
+  android_12:
+    color: "#FFFFFF"
+    image: assets/images/app_icon_splash_android12.png
+    icon_background_color: "#FFFFFF"
+
+  android: true
+  ios: true
+  web: false
